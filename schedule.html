@@ -113,7 +113,13 @@ const PAGE = {
 /* ===== 表示の仕組み（内容は schedule.json＝CMSで編集。読めない時は上の PAGE を表示）===== */
 function renderSchedule(d){
   var s = d.upcoming || [];
-  if(!s.length){ document.getElementById("nextMatch").innerHTML = '<p style="color:var(--ink-soft)">現在、公開できる予定はありません。</p>'; document.getElementById("upcomingList").innerHTML=""; }
+  if(!s.length){
+    /* 公開できる予定がないときは、最新情報を出しているSNSへ案内する */
+    var L = SITE_INFO.links, sns = function(u, t){ return '<a href="'+esc(u)+'" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">'+t+'</a>'; };
+    document.getElementById("nextMatch").innerHTML =
+      '<p style="color:var(--ink-soft)">現在、公開できる予定はありません。最新の予定は '+sns(L.instagram, "Instagram")+'・'+sns(L.x, "X")+' でお知らせしています。</p>';
+    document.getElementById("upcomingList").innerHTML = "";
+  }
   else {
     var n = s[0];
     document.getElementById("nextMatch").innerHTML =

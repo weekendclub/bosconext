@@ -163,7 +163,8 @@ header.scrolled{box-shadow:0 10px 30px -20px rgba(15,11,9,.6);background:rgba(24
   filter:blur(8px);pointer-events:none;animation:heroFloat 14s ease-in-out infinite alternate;z-index:0}
 .hero-glow.g2{inset:auto auto -25% -12%;background:radial-gradient(circle, rgba(244,192,30,.22), transparent 60%);animation-duration:18s;animation-delay:-6s}
 @keyframes heroFloat{from{transform:translate(0,0) scale(1)}to{transform:translate(-6%,7%) scale(1.12)}}
-.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:clamp(48px,7vw,86px) 0 clamp(54px,7vw,90px)}
+/* 上下の余白だけを指定する（padding をまとめて書くと .wrap の左右の余白を消してしまい、スマホで文字が画面の端にくっつく） */
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:clamp(48px,7vw,86px);padding-bottom:clamp(54px,7vw,90px)}
 .eyebrow{display:inline-flex;align-items:center;gap:.6em;font-weight:700;font-size:.85rem;letter-spacing:.08em;
   background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);padding:.45em 1em;border-radius:999px;margin-bottom:22px;
   backdrop-filter:blur(4px)}
