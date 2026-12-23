@@ -422,12 +422,11 @@
             </div>
           </div>
           <div id="news-list" class="mt-3 grid gap-2.5 sm:grid-cols-2"></div>
-          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5 text-[11px] text-zinc-400">
-            <span>フォーム投稿・<code class="rounded bg-white/10 px-1 text-zinc-200">news.json</code> 連携</span>
-            <button type="button" id="open-cms-preview" class="inline-flex items-center gap-1 font-bold text-gold hover:underline">
-              <i data-lucide="plus-circle" class="h-3.5 w-3.5"></i>
-              記事追加プレビュー
-            </button>
+          <div class="mt-3 flex items-center justify-end border-t border-white/10 pt-2.5 text-[11px]">
+            <a href="https://bosconext.netlify.app/news.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-cyanx hover:underline">
+              過去のお知らせ一覧
+              <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+            </a>
           </div>
         </section>
 
@@ -768,7 +767,6 @@
         <strong class="font-display text-sm italic tracking-wider text-white">BOSCO NEXT</strong>｜東京のソーシャルフットボールクラブ（2013〜）
       </div>
       <div class="flex flex-wrap items-center gap-2 text-[11px]">
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdO9an0aJmMmWMPPg0vs2Zexn1XJ9XiNNzwBmjBcUNHgTDztg/viewform" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 font-medium text-zinc-200 hover:border-gold hover:text-gold">投稿フォーム ↗</a>
         <a href="https://weekendclub.github.io/bosconext/members.html" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 font-medium text-zinc-200 hover:border-cyanx hover:text-cyanx">会員専用 ↗</a>
         <a href="https://bosconext.netlify.app/admin/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-gold/45 bg-gold/15 px-2.5 py-1.5 font-bold text-gold hover:bg-gold hover:text-obsidian">担当者用 編集画面 ↗</a>
       </div>
@@ -854,29 +852,6 @@
         <input id="contact-email" type="email" required placeholder="返信先メールアドレス" class="w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 text-sm text-white outline-none focus:border-crimson" />
         <textarea id="contact-message" rows="3" required placeholder="体験希望日やご質問など" class="w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 text-sm text-white outline-none focus:border-crimson"></textarea>
         <button type="submit" class="glow-red-btn w-full rounded-xl bg-crimson py-2.5 text-sm font-black text-white hover:bg-red-500">入力内容を確認（プレビュー）</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- CMS Preview Modal -->
-  <div id="cms-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cms-modal-title">
-    <div class="w-full max-w-lg overflow-hidden rounded-3xl border border-crimson/40 bg-stage text-white shadow-2xl">
-      <div class="flex items-center justify-between border-b border-white/10 bg-obsidian px-5 py-3.5">
-        <h3 id="cms-modal-title" class="text-sm font-black text-white">news.json 記事追加テスト</h3>
-        <button type="button" id="close-cms-modal" aria-label="閉じる" class="rounded-lg p-1 text-zinc-400 hover:bg-white/10"><i data-lucide="x" class="h-5 w-5"></i></button>
-      </div>
-      <form id="cms-form" class="space-y-3 p-5">
-        <div class="grid grid-cols-2 gap-2.5">
-          <input id="cms-date" type="text" required value="2026.12.23" class="rounded-xl border border-white/15 bg-obsidian px-3 py-2 text-sm text-white" />
-          <select id="cms-tag" class="rounded-xl border border-white/15 bg-obsidian px-3 py-2 text-sm text-white">
-            <option value="info">お知らせ (info)</option>
-            <option value="report">活動報告 (report)</option>
-            <option value="result">大会結果 (result)</option>
-          </select>
-        </div>
-        <input id="cms-title" type="text" required placeholder="見出し" class="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2 text-sm text-white" />
-        <textarea id="cms-body" rows="3" required placeholder="本文" class="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2 text-sm text-white"></textarea>
-        <button type="submit" class="glow-red-btn w-full rounded-xl bg-crimson py-2.5 text-sm font-black text-white hover:bg-red-500">先頭に追加してプレビュー</button>
       </form>
     </div>
   </div>
@@ -1425,32 +1400,8 @@
         showToast(`プレビュー確認：「${type}」（${name}様）`);
       });
 
-      // CMS Preview modal
-      document.getElementById("open-cms-preview").addEventListener("click", () => {
-        const modal = document.getElementById("cms-modal");
-        modal.classList.remove("hidden");
-        modal.classList.add("flex");
-      });
-      document.getElementById("cms-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        newsItems.unshift({
-          date: document.getElementById("cms-date").value.trim() || "2026.12.23",
-          tag: document.getElementById("cms-tag").value,
-          title: document.getElementById("cms-title").value.trim(),
-          body: document.getElementById("cms-body").value.trim(),
-          link: "",
-          linkText: ""
-        });
-        activeNewsFilter = "all";
-        renderNews();
-        closeModal("cms-modal");
-        e.target.reset();
-        document.getElementById("cms-date").value = "2026.12.23";
-        showToast("お知らせを先頭に追加しました（プレビュー）");
-      });
-
       // Close modals + Keyboard arrows for Player & Lightbox modals
-      const modalIds = ["player-modal", "lightbox-modal", "news-modal", "contact-modal", "cms-modal"];
+      const modalIds = ["player-modal", "lightbox-modal", "news-modal", "contact-modal"];
       modalIds.forEach((id) => {
         document.getElementById(id).addEventListener("click", (e) => {
           if (e.target.id === id) closeModal(id);
@@ -1460,7 +1411,6 @@
       document.getElementById("close-lightbox").addEventListener("click", () => closeModal("lightbox-modal"));
       document.getElementById("close-news-modal").addEventListener("click", () => closeModal("news-modal"));
       document.getElementById("close-contact-modal").addEventListener("click", () => closeModal("contact-modal"));
-      document.getElementById("close-cms-modal").addEventListener("click", () => closeModal("cms-modal"));
 
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
