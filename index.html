@@ -802,16 +802,23 @@
     }
 
     /* ---------- 寄付のお礼（donors.json）。個人のお名前・金額は載せない ---------- */
+    /* 正式名称が長いとき、「みその／福祉会」のように名前の途中で改行されないよう、空白の位置でだけ改行する */
+    const donorName = (name) => {
+      const parts = name.split(/\s+/);
+      return parts.map((t, i) => `<span class="inline-block">${esc(t)}${i === parts.length - 1 ? '<span class="ml-1.5 text-sm font-medium text-muted">様</span>' : ""}</span>`).join(" ");
+    };
     function renderDonors(d) {
-      const names = (d.companies || []).map((c) => String((c && c.name) || c || "").trim()).filter(Boolean);
+      const list = (d.companies || []).map((c) => ({ name: String((c && c.name) || "").trim(), note: String((c && c.note) || "").trim() })).filter((c) => c.name);
       const box = $("donors");
-      box.classList.toggle("hidden", names.length === 0);
-      if (!names.length) return;
+      box.classList.toggle("hidden", list.length === 0);
+      if (!list.length) return;
       $("donors-title").textContent = d.title || "ご寄付のお礼";
       $("donors-lead").textContent = d.lead || "";
-      const cols = names.length % 3 === 0 ? "sm:grid-cols-3" : names.length % 4 === 0 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-2";
+      const cols = list.length % 4 === 0 ? "sm:grid-cols-2 lg:grid-cols-4" : list.length % 3 === 0 || list.length === 5 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2";
       $("donors-list").className = "mt-6 grid gap-3 " + cols;
-      $("donors-list").innerHTML = names.map((n) => `<li class="rounded-xl bg-raised px-4 py-4 text-center text-[15px] font-bold leading-snug text-cream">${esc(n)}<span class="ml-1.5 text-sm font-medium text-muted">様</span></li>`).join("");
+      $("donors-list").innerHTML = list.map((c) => `<li class="flex flex-col items-center justify-center rounded-xl bg-raised px-4 py-4 text-center text-[15px] font-bold leading-snug text-cream">
+        <span class="donor-name">${donorName(c.name)}</span>
+        ${c.note ? `<span class="mt-1.5 text-sm font-medium text-gold">${esc(c.note)}</span>` : ""}</li>`).join("");
       $("donors-note").textContent = d.note || "";
       icons();
     }

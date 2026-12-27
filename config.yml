@@ -299,4 +299,5 @@ collections:
             hint: 正式名称で1件ずつ入力してください（「様」は自動で付きます）。個人のお名前は入れないでください
             fields:
               - { label: 企業・団体名, name: name, widget: string, hint: '例：有限会社 〇〇' }
+              - { label: 'ご協力の内容（任意・お名前の下に小さく出ます）', name: note, widget: string, required: false, default: '', hint: '例：大会でのマッサージケア　※寄付の金額は書かないでください' }
           - { label: '個人の方へのお礼の一文（お名前は書かない・任意）', name: note, widget: string, required: false, default: '' }
