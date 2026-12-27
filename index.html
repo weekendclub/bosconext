@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BOSCO NEXT｜東京のソーシャルフットボールクラブ</title>
   <meta name="description" content="東京近辺で活動するソーシャルフットボールクラブ、BOSCO NEXT（ボスコ ネクスト）の公式ホームページ。2013年創設。2026関東大会優勝・全国大会第5位。" />
-  <meta name="theme-color" content="#171310" />
+  <meta name="theme-color" content="#f7f3ec" />
   <!--
     ============================================================
     ★ このページを直す人・AIツールの方へ（この決まりを守ってください）
-    ・色はチームカラーだけ：赤 #d4202a／黄／クリーム／黒。文字や枠の発光、派手なグラデーション、動く帯は使わない
+    ・色はチームカラーだけ：背景はクリーム、文字は黒、強調は赤 #d4202a と黄。黒い背景・発光・派手なグラデーション・動く帯は使わない
     ・お知らせ・選手・戦績・予定・写真・リンク・寄付のお礼・トップの文章は、
       編集画面（/admin）で保存したデータ（*.json）を読み込んで表示しています。
       このファイルに直接書き足しても表示されません（下の「予備データ」は、読み込めなかったときだけ使います）
@@ -58,14 +58,14 @@
       theme: {
         extend: {
           colors: {
-            ink: '#171310',      /* 背景（あたたかい黒） */
-            panel: '#221d1a',    /* カード */
-            raised: '#2d2723',   /* カードの中の一段明るい部分 */
-            crimson: { DEFAULT: '#d4202a', light: '#ff6f67', dark: '#b0151f' },  /* チームの赤（light は暗い背景の上の文字用） */
-            gold: '#e8bb4a',     /* チームの黄を少し落ち着かせた色 */
-            cream: '#f7f3ec',    /* 文字（クリーム） */
-            muted: '#cbc1b4',    /* 補足の文字 */
-            faint: '#a3988a'     /* さらに控えめな文字 */
+            paper: '#f7f3ec',    /* ページの背景（クリーム） */
+            card: '#fffdf8',     /* カード */
+            soft: '#f3ece0',     /* カードの中の一段濃い部分 */
+            ink: '#1a1613',      /* 文字 */
+            muted: '#5b5149',    /* 補足の文字 */
+            faint: '#6f645a',    /* さらに控えめな文字 */
+            crimson: { DEFAULT: '#d4202a', dark: '#b0151f', soft: '#fdeaea' },  /* チームの赤 */
+            gold: { DEFAULT: '#8a6500', soft: '#fbefcf', line: '#f4c01e' }      /* チームの黄（DEFAULT は明るい背景の上の文字用に濃くした色） */
           },
           fontFamily: {
             sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
@@ -79,8 +79,8 @@
     * { box-sizing: border-box; }
     html { scroll-padding-top: 80px; }
     body {
-      background: #171310;
-      color: #f7f3ec;
+      background: #f7f3ec;
+      color: #1a1613;
       font-family: "Inter", "Noto Sans JP", sans-serif;
       line-height: 1.7;
       min-height: 100vh;
@@ -90,18 +90,12 @@
     }
     main { flex: 1 0 auto; }
 
-    /* 写真の上の文字を読みやすくする暗いフィルター（スマホは下から、パソコンは左から濃く） */
-    .hero-overlay { background: linear-gradient(to top, rgba(23,19,16,.96) 0%, rgba(23,19,16,.86) 45%, rgba(23,19,16,.35) 100%); }
-    @media (min-width: 1024px) {
-      .hero-overlay { background: linear-gradient(to right, rgba(23,19,16,.95) 0%, rgba(23,19,16,.80) 50%, rgba(23,19,16,.25) 100%); }
-    }
-
     /* ページの切り替え・モーダル */
     .page-view { animation: viewIn .2s ease-out; }
     @keyframes viewIn { from { opacity: 0; } to { opacity: 1; } }
-    .modal-backdrop { background: rgba(12, 10, 8, .8); }
+    .modal-backdrop { background: rgba(70, 58, 48, .6); }
 
-    :focus-visible { outline: 3px solid #e8bb4a; outline-offset: 2px; }
+    :focus-visible { outline: 3px solid #b0151f; outline-offset: 2px; }
     ::selection { background: #d4202a; color: #fff; }
     /* 「ー」や小さい文字が行の先頭に来ないようにする。見出しは行の長さをそろえる */
     body { line-break: strict; overflow-wrap: anywhere; }
@@ -116,36 +110,36 @@
 <body class="antialiased">
 
   <!-- ==================== ヘッダー ==================== -->
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-ink/95">
+  <header class="sticky top-0 z-40 border-b border-ink/10 bg-paper/95">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
       <button type="button" data-page-target="home" class="page-switch-btn flex shrink-0 items-center gap-2.5 text-left">
         <img src="images/emblem-mark.png" alt="" class="emblem-img h-9 w-9 object-contain" />
         <span class="leading-none">
-          <span class="block font-display text-[22px] font-extrabold tracking-wide text-cream">BOSCO NEXT</span>
+          <span class="block font-display text-[22px] font-extrabold tracking-wide text-crimson">BOSCO NEXT</span>
           <span class="mt-1 block text-[11px] text-faint">東京・2013年発足</span>
         </span>
       </button>
 
       <nav class="hidden items-center gap-1 lg:flex" aria-label="メインナビゲーション">
-        <button type="button" data-page-target="home" class="page-nav-btn border-b-2 border-crimson px-3 py-2 text-sm font-bold text-cream" aria-current="page">ホーム</button>
-        <button type="button" data-page-target="team" class="page-nav-btn border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted transition hover:text-cream">チーム＆選手</button>
-        <button type="button" data-page-target="tournaments" class="page-nav-btn border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted transition hover:text-cream">戦績・予定</button>
-        <button type="button" data-page-target="gallery" class="page-nav-btn border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted transition hover:text-cream">ギャラリー</button>
-        <button type="button" data-page-target="join" class="page-nav-btn border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted transition hover:text-cream">理念・募集</button>
-        <button type="button" data-page-target="links" class="page-nav-btn border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted transition hover:text-cream">リンク・掲載</button>
+        <button type="button" data-page-target="home" class="page-nav-btn border-b-2 border-crimson px-3 py-2 text-sm font-bold text-ink" aria-current="page">ホーム</button>
+        <button type="button" data-page-target="team" class="page-nav-btn border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted transition hover:text-ink">チーム＆選手</button>
+        <button type="button" data-page-target="tournaments" class="page-nav-btn border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted transition hover:text-ink">戦績・予定</button>
+        <button type="button" data-page-target="gallery" class="page-nav-btn border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted transition hover:text-ink">ギャラリー</button>
+        <button type="button" data-page-target="join" class="page-nav-btn border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted transition hover:text-ink">理念・募集</button>
+        <button type="button" data-page-target="links" class="page-nav-btn border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted transition hover:text-ink">リンク・掲載</button>
       </nav>
 
       <div class="flex items-center gap-2">
         <a href="contact.html?type=join" class="hidden items-center rounded-full bg-crimson px-4 py-2 text-sm font-bold text-white transition hover:bg-crimson-dark sm:inline-flex">体験・お問い合わせ</a>
-        <button type="button" id="mobile-menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 text-cream lg:hidden">
+        <button type="button" id="mobile-menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-ink/15 text-ink lg:hidden">
           <i data-lucide="menu" class="h-5 w-5"></i>
         </button>
       </div>
     </div>
 
-    <div id="mobile-menu" class="hidden border-t border-white/10 px-4 pb-4 pt-3 lg:hidden">
+    <div id="mobile-menu" class="hidden border-t border-ink/10 px-4 pb-4 pt-3 lg:hidden">
       <div class="mx-auto grid max-w-6xl grid-cols-2 gap-2">
-        <button type="button" data-page-target="home" class="page-switch-btn mobile-nav-item rounded-xl bg-raised px-3 py-3 text-left text-sm font-bold text-cream">ホーム</button>
+        <button type="button" data-page-target="home" class="page-switch-btn mobile-nav-item rounded-xl bg-soft px-3 py-3 text-left text-sm font-bold text-ink">ホーム</button>
         <button type="button" data-page-target="team" class="page-switch-btn mobile-nav-item rounded-xl px-3 py-3 text-left text-sm font-medium text-muted">チーム＆選手</button>
         <button type="button" data-page-target="tournaments" class="page-switch-btn mobile-nav-item rounded-xl px-3 py-3 text-left text-sm font-medium text-muted">戦績・予定</button>
         <button type="button" data-page-target="gallery" class="page-switch-btn mobile-nav-item rounded-xl px-3 py-3 text-left text-sm font-medium text-muted">ギャラリー</button>
@@ -161,89 +155,88 @@
     <!-- ==================== ホーム ==================== -->
     <div id="page-home" class="page-view space-y-5">
 
-      <div class="grid gap-5 lg:grid-cols-12">
-        <section class="relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-2xl border border-white/10 lg:col-span-8">
-          <img id="hero-photo" src="images/uploads/kanto2026-champion.jpg" alt="BOSCO NEXT の集合写真" class="absolute inset-0 h-full w-full object-cover" />
-          <div class="hero-overlay absolute inset-0"></div>
-          <div class="relative p-5 sm:p-8">
-            <ul id="hero-badges" class="flex flex-wrap gap-1.5 sm:gap-2">
-              <li class="hero-chip rounded-full border border-cream/25 bg-ink/60 px-2.5 py-1 text-[11px] font-bold text-cream sm:px-3 sm:text-xs">2026 関東大会 優勝 🏆</li>
-              <li class="hero-chip rounded-full border border-cream/25 bg-ink/60 px-2.5 py-1 text-[11px] font-bold text-cream sm:px-3 sm:text-xs">2026 全国大会 5位</li>
-            </ul>
-            <p id="hero-eyebrow" class="mt-5 text-sm font-bold text-cream/80">ソーシャルフットボール / FUTSAL CLUB</p>
-            <h1 id="hero-tagline" class="mt-1.5 text-[34px] font-black leading-tight text-cream sm:text-5xl">どんな壁も、<br /><span class="text-gold">乗り越えられる。</span></h1>
-            <p class="mt-4 max-w-xl text-[15px] leading-relaxed text-cream/90">2013年発足、東京近辺で毎週土曜に活動するソーシャルフットボールクラブ。精神障がいのある方を中心に、仲間と支え合いながら全国の舞台へ挑み続けています。</p>
-            <div class="mt-6 flex flex-wrap gap-3">
-              <a href="contact.html?type=join" class="inline-flex items-center rounded-full bg-crimson px-6 py-3 text-sm font-bold text-white transition hover:bg-crimson-dark">体験・入部を相談する</a>
-              <button type="button" data-page-target="team" class="page-switch-btn inline-flex items-center rounded-full border border-cream/40 px-6 py-3 text-sm font-bold text-cream transition hover:bg-cream/10">選手名鑑（<span data-count="players">17</span>名）を見る</button>
-            </div>
+      <section class="overflow-hidden rounded-2xl border border-ink/10 bg-card shadow-sm lg:grid lg:grid-cols-2">
+        <div class="lg:relative lg:order-2 lg:min-h-[440px]">
+          <img id="hero-photo" src="images/uploads/kanto2026-champion.jpg" alt="BOSCO NEXT の集合写真" class="h-56 w-full object-cover sm:h-80 lg:absolute lg:inset-0 lg:h-full" />
+        </div>
+        <div class="flex flex-col justify-center p-5 sm:p-8 lg:p-10">
+          <ul id="hero-badges" class="flex flex-wrap gap-1.5 sm:gap-2">
+            <li class="hero-chip rounded-full border border-ink/15 bg-paper px-2.5 py-1 text-[11px] font-bold text-ink sm:px-3 sm:text-xs">2026 関東大会 優勝 🏆</li>
+            <li class="hero-chip rounded-full border border-ink/15 bg-paper px-2.5 py-1 text-[11px] font-bold text-ink sm:px-3 sm:text-xs">2026 全国大会 5位</li>
+          </ul>
+          <p id="hero-eyebrow" class="mt-5 text-sm font-bold text-muted">ソーシャルフットボール / FUTSAL CLUB</p>
+          <h1 id="hero-tagline" class="mt-1.5 text-[34px] font-black leading-tight text-ink sm:text-5xl">どんな壁も、<br /><span class="text-crimson">乗り越えられる。</span></h1>
+          <p class="mt-4 text-[15px] leading-relaxed text-muted">2013年発足、東京近辺で毎週土曜に活動するソーシャルフットボールクラブ。精神障がいのある方を中心に、仲間と支え合いながら全国の舞台へ挑み続けています。</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="contact.html?type=join" class="inline-flex items-center rounded-full bg-crimson px-6 py-3 text-sm font-bold text-white transition hover:bg-crimson-dark">体験・入部を相談する</a>
+            <button type="button" data-page-target="team" class="page-switch-btn inline-flex items-center rounded-full border border-ink/25 px-6 py-3 text-sm font-bold text-ink transition hover:bg-ink/5">選手名鑑（<span data-count="players">17</span>名）を見る</button>
           </div>
-        </section>
+        </div>
+      </section>
 
         <!-- 数字で見るチーム -->
-        <aside class="grid grid-cols-2 gap-3 lg:col-span-4" aria-label="数字で見る BOSCO NEXT">
-          <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-panel p-4">
+        <aside class="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="数字で見る BOSCO NEXT">
+          <div class="flex flex-col justify-between rounded-2xl border border-ink/10 bg-card shadow-sm p-4">
             <div class="flex items-center justify-between text-sm text-muted"><span>東京都大会</span><i data-lucide="trophy" class="h-4 w-4 text-gold"></i></div>
-            <div class="mt-4"><div class="text-cream"><span class="font-display text-5xl font-bold">3</span><span class="ml-1 text-base font-bold">連覇</span></div><div class="mt-1 text-xs text-faint">2025年に達成</div></div>
+            <div class="mt-4"><div class="text-ink"><span class="font-display text-5xl font-bold">3</span><span class="ml-1 text-base font-bold">連覇</span></div><div class="mt-1 text-xs text-faint">2025年に達成</div></div>
           </div>
-          <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-panel p-4">
+          <div class="flex flex-col justify-between rounded-2xl border border-ink/10 bg-card shadow-sm p-4">
             <div class="flex items-center justify-between text-sm text-muted"><span>活動</span><i data-lucide="calendar" class="h-4 w-4 text-gold"></i></div>
-            <div class="mt-4"><div class="text-cream"><span class="font-display text-5xl font-bold" data-count="years">13</span><span class="ml-1 text-base font-bold">年</span></div><div class="mt-1 text-xs text-faint">2013年4月発足</div></div>
+            <div class="mt-4"><div class="text-ink"><span class="font-display text-5xl font-bold" data-count="years">13</span><span class="ml-1 text-base font-bold">年</span></div><div class="mt-1 text-xs text-faint">2013年4月発足</div></div>
           </div>
-          <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-panel p-4">
+          <div class="flex flex-col justify-between rounded-2xl border border-ink/10 bg-card shadow-sm p-4">
             <div class="flex items-center justify-between text-sm text-muted"><span>選手</span><i data-lucide="users" class="h-4 w-4 text-gold"></i></div>
-            <div class="mt-4"><div class="text-cream"><span class="font-display text-5xl font-bold" data-count="players">17</span><span class="ml-1 text-base font-bold">名</span></div><div class="mt-1 text-xs text-faint">監督・コーチ <span data-count="staff">2</span>名</div></div>
+            <div class="mt-4"><div class="text-ink"><span class="font-display text-5xl font-bold" data-count="players">17</span><span class="ml-1 text-base font-bold">名</span></div><div class="mt-1 text-xs text-faint">監督・コーチ <span data-count="staff">2</span>名</div></div>
           </div>
-          <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-panel p-4">
+          <div class="flex flex-col justify-between rounded-2xl border border-ink/10 bg-card shadow-sm p-4">
             <div class="flex items-center justify-between text-sm text-muted"><span>強化指定選手</span><i data-lucide="award" class="h-4 w-4 text-gold"></i></div>
-            <div class="mt-4"><div class="text-cream"><span class="font-display text-5xl font-bold">2</span><span class="ml-1 text-base font-bold">名</span></div><div class="mt-1 text-xs text-faint">これまでに輩出</div></div>
+            <div class="mt-4"><div class="text-ink"><span class="font-display text-5xl font-bold">2</span><span class="ml-1 text-base font-bold">名</span></div><div class="mt-1 text-xs text-faint">これまでに輩出</div></div>
           </div>
         </aside>
-      </div>
 
       <div class="grid gap-5 lg:grid-cols-12">
         <!-- お知らせ（news.json） -->
-        <section class="min-w-0 rounded-2xl border border-white/10 bg-panel p-5 sm:p-6 lg:col-span-7">
+        <section class="min-w-0 rounded-2xl border border-ink/10 bg-card shadow-sm p-5 sm:p-6 lg:col-span-7">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="text-lg font-bold text-cream">お知らせ・活動報告</h2>
+            <h2 class="text-lg font-bold text-ink">お知らせ・活動報告</h2>
             <div class="flex flex-wrap gap-1.5" role="group" aria-label="お知らせの種類で絞り込む">
-              <button type="button" data-filter="all" aria-pressed="true" class="news-filter-btn inline-flex min-h-9 items-center rounded-full border border-cream/30 bg-cream/15 px-3 text-xs font-bold text-cream">すべて</button>
-              <button type="button" data-filter="result" aria-pressed="false" class="news-filter-btn inline-flex min-h-9 items-center rounded-full border border-white/15 px-3 text-xs font-bold text-muted">大会結果</button>
-              <button type="button" data-filter="report" aria-pressed="false" class="news-filter-btn inline-flex min-h-9 items-center rounded-full border border-white/15 px-3 text-xs font-bold text-muted">活動報告</button>
-              <button type="button" data-filter="info" aria-pressed="false" class="news-filter-btn inline-flex min-h-9 items-center rounded-full border border-white/15 px-3 text-xs font-bold text-muted">お知らせ</button>
+              <button type="button" data-filter="all" aria-pressed="true" class="news-filter-btn inline-flex min-h-9 items-center rounded-full border border-ink/25 bg-ink/10 px-3 text-xs font-bold text-ink">すべて</button>
+              <button type="button" data-filter="result" aria-pressed="false" class="news-filter-btn inline-flex min-h-9 items-center rounded-full border border-ink/15 px-3 text-xs font-bold text-muted">大会結果</button>
+              <button type="button" data-filter="report" aria-pressed="false" class="news-filter-btn inline-flex min-h-9 items-center rounded-full border border-ink/15 px-3 text-xs font-bold text-muted">活動報告</button>
+              <button type="button" data-filter="info" aria-pressed="false" class="news-filter-btn inline-flex min-h-9 items-center rounded-full border border-ink/15 px-3 text-xs font-bold text-muted">お知らせ</button>
             </div>
           </div>
-          <div id="news-list" class="mt-3 divide-y divide-white/10"><p class="py-6 text-sm text-faint">読み込んでいます…</p></div>
+          <div id="news-list" class="mt-3 divide-y divide-ink/10"><p class="py-6 text-sm text-faint">読み込んでいます…</p></div>
           <a href="news.html" class="mt-2 inline-flex items-center gap-1 py-2 text-sm font-bold text-gold hover:underline">お知らせ一覧へ<i data-lucide="chevron-right" class="h-4 w-4"></i></a>
         </section>
 
         <!-- 入口 -->
         <section class="grid grid-cols-2 gap-3 lg:col-span-5 lg:grid-cols-1" aria-label="主なページ">
-          <button type="button" data-page-target="team" class="page-switch-btn flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-panel p-5 text-left transition hover:border-cream/30 hover:bg-raised lg:flex-row lg:items-center lg:justify-start lg:gap-5 lg:px-6">
+          <button type="button" data-page-target="team" class="page-switch-btn flex flex-col justify-between gap-4 rounded-2xl border border-ink/10 bg-card shadow-sm p-5 text-left transition hover:border-ink/25 hover:bg-soft lg:flex-row lg:items-center lg:justify-start lg:gap-5 lg:px-6">
             <i data-lucide="users" class="h-6 w-6 text-gold"></i>
-            <span><span class="block font-bold text-cream">選手名鑑</span><span class="block text-xs text-muted">全<span data-count="players">17</span>名のプロフィール</span></span><i data-lucide="chevron-right" class="ml-auto hidden h-5 w-5 text-faint lg:block"></i>
+            <span><span class="block font-bold text-ink">選手名鑑</span><span class="block text-xs text-muted">全<span data-count="players">17</span>名のプロフィール</span></span><i data-lucide="chevron-right" class="ml-auto hidden h-5 w-5 text-faint lg:block"></i>
           </button>
-          <button type="button" data-page-target="tournaments" class="page-switch-btn flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-panel p-5 text-left transition hover:border-cream/30 hover:bg-raised lg:flex-row lg:items-center lg:justify-start lg:gap-5 lg:px-6">
+          <button type="button" data-page-target="tournaments" class="page-switch-btn flex flex-col justify-between gap-4 rounded-2xl border border-ink/10 bg-card shadow-sm p-5 text-left transition hover:border-ink/25 hover:bg-soft lg:flex-row lg:items-center lg:justify-start lg:gap-5 lg:px-6">
             <i data-lucide="trophy" class="h-6 w-6 text-gold"></i>
-            <span><span class="block font-bold text-cream">戦績・予定</span><span class="block text-xs text-muted">大会の結果とこれからの予定</span></span><i data-lucide="chevron-right" class="ml-auto hidden h-5 w-5 text-faint lg:block"></i>
+            <span><span class="block font-bold text-ink">戦績・予定</span><span class="block text-xs text-muted">大会の結果とこれからの予定</span></span><i data-lucide="chevron-right" class="ml-auto hidden h-5 w-5 text-faint lg:block"></i>
           </button>
-          <button type="button" data-page-target="gallery" class="page-switch-btn flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-panel p-5 text-left transition hover:border-cream/30 hover:bg-raised lg:flex-row lg:items-center lg:justify-start lg:gap-5 lg:px-6">
+          <button type="button" data-page-target="gallery" class="page-switch-btn flex flex-col justify-between gap-4 rounded-2xl border border-ink/10 bg-card shadow-sm p-5 text-left transition hover:border-ink/25 hover:bg-soft lg:flex-row lg:items-center lg:justify-start lg:gap-5 lg:px-6">
             <i data-lucide="image" class="h-6 w-6 text-gold"></i>
-            <span><span class="block font-bold text-cream">ギャラリー</span><span class="block text-xs text-muted">活動・大会の写真 <span data-count="photos">12</span>枚</span></span><i data-lucide="chevron-right" class="ml-auto hidden h-5 w-5 text-faint lg:block"></i>
+            <span><span class="block font-bold text-ink">ギャラリー</span><span class="block text-xs text-muted">活動・大会の写真 <span data-count="photos">12</span>枚</span></span><i data-lucide="chevron-right" class="ml-auto hidden h-5 w-5 text-faint lg:block"></i>
           </button>
-          <a href="contact.html?type=match" class="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-panel p-5 text-left transition hover:border-cream/30 hover:bg-raised lg:flex-row lg:items-center lg:justify-start lg:gap-5 lg:px-6">
+          <a href="contact.html?type=match" class="flex flex-col justify-between gap-4 rounded-2xl border border-ink/10 bg-card shadow-sm p-5 text-left transition hover:border-ink/25 hover:bg-soft lg:flex-row lg:items-center lg:justify-start lg:gap-5 lg:px-6">
             <i data-lucide="swords" class="h-6 w-6 text-gold"></i>
-            <span><span class="block font-bold text-cream">対戦求む</span><span class="block text-xs text-muted">練習試合のご相談</span></span><i data-lucide="chevron-right" class="ml-auto hidden h-5 w-5 text-faint lg:block"></i>
+            <span><span class="block font-bold text-ink">対戦求む</span><span class="block text-xs text-muted">練習試合のご相談</span></span><i data-lucide="chevron-right" class="ml-auto hidden h-5 w-5 text-faint lg:block"></i>
           </a>
         </section>
       </div>
 
       <!-- 寄付のお礼（donors.json）。企業・団体名だけを載せる。個人のお名前・金額は載せない -->
-      <section id="donors" class="hidden rounded-2xl border border-gold/30 bg-panel p-6 sm:p-8" aria-labelledby="donors-title">
+      <section id="donors" class="hidden rounded-2xl border-2 border-gold-line/60 bg-card p-6 shadow-sm sm:p-8" aria-labelledby="donors-title">
         <div class="flex items-start gap-4">
           <i data-lucide="heart-handshake" class="mt-0.5 h-7 w-7 shrink-0 text-gold"></i>
           <div>
-            <h2 id="donors-title" class="text-lg font-bold leading-snug text-cream sm:text-xl"></h2>
+            <h2 id="donors-title" class="text-lg font-bold leading-snug text-ink sm:text-xl"></h2>
             <p id="donors-lead" class="mt-2 max-w-3xl text-[15px] leading-relaxed text-muted"></p>
           </div>
         </div>
@@ -254,22 +247,22 @@
 
     <!-- ==================== チーム＆選手（team.json） ==================== -->
     <div id="page-team" class="page-view hidden space-y-5">
-      <div class="rounded-2xl border border-white/10 bg-panel p-5 sm:p-6">
+      <div class="rounded-2xl border border-ink/10 bg-card shadow-sm p-5 sm:p-6">
         <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <h1 class="text-2xl font-bold text-cream sm:text-3xl">チーム＆選手</h1>
+            <h1 class="text-2xl font-bold text-ink sm:text-3xl">チーム＆選手</h1>
             <p class="mt-1 text-sm text-muted">カードを押すと、プロフィールが開きます。</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <label class="relative block">
               <span class="sr-only">選手名・背番号で検索</span>
               <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-faint"></i>
-              <input id="player-search" type="text" placeholder="選手名・背番号で検索" class="w-52 rounded-full border border-white/15 bg-ink py-2 pl-9 pr-3 text-base text-cream placeholder-faint outline-none focus:border-gold sm:text-sm" />
+              <input id="player-search" type="text" placeholder="選手名・背番号で検索" class="w-52 rounded-full border border-ink/15 bg-paper py-2 pl-9 pr-3 text-base text-ink placeholder-faint outline-none focus:border-gold sm:text-sm" />
             </label>
             <div class="flex gap-1.5" role="group" aria-label="ポジションで絞り込む">
-              <button type="button" data-pos="all" aria-pressed="true" class="pos-filter-btn inline-flex min-h-9 items-center rounded-full border border-cream/30 bg-cream/15 px-3 text-xs font-bold text-cream">全員</button>
-              <button type="button" data-pos="FP" aria-pressed="false" class="pos-filter-btn inline-flex min-h-9 items-center rounded-full border border-white/15 px-3 text-xs font-bold text-muted">FP</button>
-              <button type="button" data-pos="GK" aria-pressed="false" class="pos-filter-btn inline-flex min-h-9 items-center rounded-full border border-white/15 px-3 text-xs font-bold text-muted">ゴレイロ</button>
+              <button type="button" data-pos="all" aria-pressed="true" class="pos-filter-btn inline-flex min-h-9 items-center rounded-full border border-ink/25 bg-ink/10 px-3 text-xs font-bold text-ink">全員</button>
+              <button type="button" data-pos="FP" aria-pressed="false" class="pos-filter-btn inline-flex min-h-9 items-center rounded-full border border-ink/15 px-3 text-xs font-bold text-muted">FP</button>
+              <button type="button" data-pos="GK" aria-pressed="false" class="pos-filter-btn inline-flex min-h-9 items-center rounded-full border border-ink/15 px-3 text-xs font-bold text-muted">ゴレイロ</button>
             </div>
           </div>
         </div>
@@ -282,70 +275,70 @@
 
     <!-- ==================== 戦績・予定（tournaments.json / schedule.json） ==================== -->
     <div id="page-tournaments" class="page-view hidden space-y-5">
-      <div class="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-panel p-5 sm:p-6 md:flex-row md:items-end">
-        <h1 class="text-2xl font-bold text-cream sm:text-3xl">大会戦績・スケジュール</h1>
+      <div class="flex flex-col justify-between gap-4 rounded-2xl border border-ink/10 bg-card shadow-sm p-5 sm:p-6 md:flex-row md:items-end">
+        <h1 class="text-2xl font-bold text-ink sm:text-3xl">大会戦績・スケジュール</h1>
         <div class="flex flex-wrap gap-1.5" role="group" aria-label="表示を切り替える">
-          <button type="button" data-tab="recent" aria-pressed="true" class="tour-tab-btn rounded-full border border-cream/30 bg-cream/15 px-4 py-2 text-sm font-bold text-cream">主な戦績</button>
-          <button type="button" data-tab="national2026" aria-pressed="false" class="tour-tab-btn rounded-full border border-white/15 px-4 py-2 text-sm font-bold text-muted">全国大会 2026</button>
-          <button type="button" data-tab="schedule" aria-pressed="false" class="tour-tab-btn rounded-full border border-white/15 px-4 py-2 text-sm font-bold text-muted">予定・リーグ</button>
+          <button type="button" data-tab="recent" aria-pressed="true" class="tour-tab-btn rounded-full border border-ink/25 bg-ink/10 px-4 py-2 text-sm font-bold text-ink">主な戦績</button>
+          <button type="button" data-tab="national2026" aria-pressed="false" class="tour-tab-btn rounded-full border border-ink/15 px-4 py-2 text-sm font-bold text-muted">全国大会 2026</button>
+          <button type="button" data-tab="schedule" aria-pressed="false" class="tour-tab-btn rounded-full border border-ink/15 px-4 py-2 text-sm font-bold text-muted">予定・リーグ</button>
         </div>
       </div>
 
-      <div id="tab-recent" class="tour-panel space-y-3">
+      <div id="tab-recent" class="tour-card space-y-3">
         <div id="results-list" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
         <a href="tournaments.html" class="inline-flex items-center gap-1 text-sm font-bold text-gold hover:underline">2013年からの全戦績を見る<i data-lucide="chevron-right" class="h-4 w-4"></i></a>
       </div>
 
-      <div id="tab-national2026" class="tour-panel hidden">
-        <section class="rounded-2xl border border-white/10 bg-panel p-5 sm:p-6">
+      <div id="tab-national2026" class="tour-card hidden">
+        <section class="rounded-2xl border border-ink/10 bg-card shadow-sm p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p class="text-sm text-muted">2026.11.21–22｜アサンテスポーツパーク（神奈川県藤沢市）</p>
-              <h2 class="mt-1 text-lg font-bold text-cream sm:text-xl">第6回ソーシャルフットボール全国大会</h2>
+              <h2 class="mt-1 text-lg font-bold text-ink sm:text-xl">第6回ソーシャルフットボール全国大会</h2>
             </div>
-            <span class="rounded-lg bg-cream/10 px-3 py-1.5 text-base font-bold text-cream">全国5位</span>
+            <span class="rounded-lg bg-ink/5 px-3 py-1.5 text-base font-bold text-ink">全国5位</span>
           </div>
           <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div class="rounded-xl bg-raised p-4">
+            <div class="rounded-xl bg-soft p-4">
               <div class="flex justify-between text-xs font-bold"><span class="text-muted">予選B組</span><span class="text-gold">勝ち</span></div>
-              <div class="mt-2 font-display text-3xl font-bold text-cream">1 - 0</div>
+              <div class="mt-2 font-display text-3xl font-bold text-ink">1 - 0</div>
               <div class="mt-1 text-sm text-muted">エストレージャあいち</div>
             </div>
-            <div class="rounded-xl bg-raised p-4">
+            <div class="rounded-xl bg-soft p-4">
               <div class="flex justify-between text-xs font-bold"><span class="text-muted">予選B組</span><span class="text-gold">勝ち</span></div>
-              <div class="mt-2 font-display text-3xl font-bold text-cream">4 - 2</div>
+              <div class="mt-2 font-display text-3xl font-bold text-ink">4 - 2</div>
               <div class="mt-1 text-sm text-muted">shikoku select</div>
             </div>
-            <div class="rounded-xl bg-raised p-4">
+            <div class="rounded-xl bg-soft p-4">
               <div class="flex justify-between text-xs font-bold"><span class="text-muted">準々決勝</span><span class="text-faint">負け</span></div>
-              <div class="mt-2 font-display text-3xl font-bold text-cream">0 - 1</div>
+              <div class="mt-2 font-display text-3xl font-bold text-ink">0 - 1</div>
               <div class="mt-1 text-sm text-muted">エストレージャあいち</div>
             </div>
-            <div class="rounded-xl bg-raised p-4">
+            <div class="rounded-xl bg-soft p-4">
               <div class="flex justify-between text-xs font-bold"><span class="text-muted">5位決定戦</span></div>
-              <div class="mt-2 text-2xl font-bold leading-[2.25rem] text-cream">5位入賞</div>
+              <div class="mt-2 text-2xl font-bold leading-[2.25rem] text-ink">5位入賞</div>
               <div class="mt-1 text-sm text-muted">FC PORT</div>
             </div>
           </div>
-          <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-sm">
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-ink/10 pt-4 text-sm">
             <span class="text-faint">主催：特定非営利活動法人日本ソーシャルフットボール協会（JSFA）</span>
             <a href="https://jsfa-official.jp/posts/smZrtyaI" target="_blank" rel="noopener noreferrer" class="font-bold text-gold hover:underline">協会の公式レポート</a>
           </div>
         </section>
       </div>
 
-      <div id="tab-schedule" class="tour-panel hidden">
+      <div id="tab-schedule" class="tour-card hidden">
         <div class="grid gap-3 md:grid-cols-2">
-          <section class="rounded-2xl border border-white/10 bg-panel p-5 sm:p-6">
-            <h2 class="text-lg font-bold text-cream">これからの予定</h2>
+          <section class="rounded-2xl border border-ink/10 bg-card shadow-sm p-5 sm:p-6">
+            <h2 class="text-lg font-bold text-ink">これからの予定</h2>
             <div id="schedule-body" class="mt-3 text-[15px] text-muted"></div>
             <div class="mt-4 flex flex-wrap gap-2">
-              <a href="https://www.instagram.com/bosconext_futsal/" target="_blank" rel="noopener noreferrer" class="rounded-full border border-cream/30 px-4 py-2 text-sm font-bold text-cream hover:bg-cream/10">Instagram</a>
-              <a href="https://x.com/BOSCONEXT" target="_blank" rel="noopener noreferrer" class="rounded-full border border-cream/30 px-4 py-2 text-sm font-bold text-cream hover:bg-cream/10">X</a>
+              <a href="https://www.instagram.com/bosconext_futsal/" target="_blank" rel="noopener noreferrer" class="rounded-full border border-ink/25 px-4 py-2 text-sm font-bold text-ink hover:bg-ink/5">Instagram</a>
+              <a href="https://x.com/BOSCONEXT" target="_blank" rel="noopener noreferrer" class="rounded-full border border-ink/25 px-4 py-2 text-sm font-bold text-ink hover:bg-ink/5">X</a>
             </div>
           </section>
-          <section class="rounded-2xl border border-white/10 bg-panel p-5 sm:p-6">
-            <h2 class="text-lg font-bold text-cream">Enjoy League</h2>
+          <section class="rounded-2xl border border-ink/10 bg-card shadow-sm p-5 sm:p-6">
+            <h2 class="text-lg font-bold text-ink">Enjoy League</h2>
             <p class="mt-3 text-[15px] text-muted">東京近郊の精神障がいフットサルチーム・理解のあるチームによるリーグ戦です。</p>
             <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-muted">
               <li>お互いの技術のレベルアップの場</li>
@@ -360,8 +353,8 @@
 
     <!-- ==================== ギャラリー（gallery.json） ==================== -->
     <div id="page-gallery" class="page-view hidden space-y-5">
-      <div class="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-panel p-5 sm:p-6 md:flex-row md:items-end">
-        <h1 class="text-2xl font-bold text-cream sm:text-3xl">フォトギャラリー</h1>
+      <div class="flex flex-col justify-between gap-4 rounded-2xl border border-ink/10 bg-card shadow-sm p-5 sm:p-6 md:flex-row md:items-end">
+        <h1 class="text-2xl font-bold text-ink sm:text-3xl">フォトギャラリー</h1>
         <div id="gallery-filters" class="flex flex-wrap gap-1.5" role="group" aria-label="写真を年で絞り込む"></div>
       </div>
       <div id="gallery-grid" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"></div>
@@ -369,26 +362,26 @@
 
     <!-- ==================== 理念・募集（home.json） ==================== -->
     <div id="page-join" class="page-view hidden space-y-5">
-      <section class="rounded-2xl border border-white/10 bg-panel p-5 sm:p-6">
-        <h1 class="text-2xl font-bold text-cream">BOSCO NEXTとは</h1>
+      <section class="rounded-2xl border border-ink/10 bg-card shadow-sm p-5 sm:p-6">
+        <h1 class="text-2xl font-bold text-ink">BOSCO NEXTとは</h1>
         <div id="about-text" class="mt-3 max-w-3xl space-y-3 text-[15px] leading-relaxed text-muted">
           <p>BOSCO NEXT（ボスコ ネクスト）は、東京を拠点に活動するソーシャルフットボールのクラブチームです。</p>
         </div>
       </section>
       <div class="grid gap-5 lg:grid-cols-12">
-        <section class="rounded-2xl border border-white/10 bg-panel p-5 sm:p-6 lg:col-span-6">
-          <h2 class="text-2xl font-bold text-cream">BOSCOの3つの約束</h2>
+        <section class="rounded-2xl border border-ink/10 bg-card shadow-sm p-5 sm:p-6 lg:col-span-6">
+          <h2 class="text-2xl font-bold text-ink">BOSCOの3つの約束</h2>
           <p id="philosophy-note" class="mt-1 text-sm text-muted">頭文字をつなぐと「BOSCO」になります。</p>
           <div id="philosophy-list" class="mt-5 space-y-3">
-            <div class="flex items-start gap-4 rounded-xl bg-raised p-4"><span class="w-12 shrink-0 font-display text-4xl font-bold leading-none text-crimson-light">Bo</span><span><span class="block font-bold text-cream">Boldly（果敢に挑戦する）</span><span class="mt-0.5 block text-sm text-muted">自分の意見を伝え、新しいことに挑戦し続ける環境をつくります。</span></span></div>
-            <div class="flex items-start gap-4 rounded-xl bg-raised p-4"><span class="w-12 shrink-0 font-display text-4xl font-bold leading-none text-gold">S</span><span><span class="block font-bold text-cream">Supportive（互いに支え合う）</span><span class="mt-0.5 block text-sm text-muted">チームの運営や活動に主体的に協力し、一体となって取り組みます。</span></span></div>
-            <div class="flex items-start gap-4 rounded-xl bg-raised p-4"><span class="w-12 shrink-0 font-display text-4xl font-bold leading-none text-cream">Co</span><span><span class="block font-bold text-cream">Considerate（相手を思いやる）</span><span class="mt-0.5 block text-sm text-muted">お互いの考えや気持ちを汲み取り、尊重し合います。</span></span></div>
+            <div class="flex items-start gap-4 rounded-xl bg-soft p-4"><span class="w-12 shrink-0 font-display text-4xl font-bold leading-none text-crimson">Bo</span><span><span class="block font-bold text-ink">Boldly（果敢に挑戦する）</span><span class="mt-0.5 block text-sm text-muted">自分の意見を伝え、新しいことに挑戦し続ける環境をつくります。</span></span></div>
+            <div class="flex items-start gap-4 rounded-xl bg-soft p-4"><span class="w-12 shrink-0 font-display text-4xl font-bold leading-none text-gold">S</span><span><span class="block font-bold text-ink">Supportive（互いに支え合う）</span><span class="mt-0.5 block text-sm text-muted">チームの運営や活動に主体的に協力し、一体となって取り組みます。</span></span></div>
+            <div class="flex items-start gap-4 rounded-xl bg-soft p-4"><span class="w-12 shrink-0 font-display text-4xl font-bold leading-none text-ink">Co</span><span><span class="block font-bold text-ink">Considerate（相手を思いやる）</span><span class="mt-0.5 block text-sm text-muted">お互いの考えや気持ちを汲み取り、尊重し合います。</span></span></div>
           </div>
         </section>
 
         <div class="flex flex-col gap-5 lg:col-span-6">
-          <section class="flex flex-1 flex-col rounded-2xl border border-white/10 bg-panel p-5 sm:p-6">
-            <h2 class="text-xl font-bold text-cream">選手・マネージャー・サポーター募集中</h2>
+          <section class="flex flex-1 flex-col rounded-2xl border border-ink/10 bg-card shadow-sm p-5 sm:p-6">
+            <h2 class="text-xl font-bold text-ink">選手・マネージャー・サポーター募集中</h2>
             <div id="recruit-text" class="mt-3 space-y-2 text-[15px] leading-relaxed text-muted">
               <p>見学や体験参加から大歓迎です。</p>
             </div>
@@ -398,11 +391,11 @@
               <a href="contact.html?type=manager" class="text-sm font-bold text-gold hover:underline">マネージャー・スタッフ希望の方</a>
             </div>
           </section>
-          <section class="flex flex-1 flex-col rounded-2xl border border-white/10 bg-panel p-5 sm:p-6">
-            <h2 class="text-xl font-bold text-cream">対戦相手を募集しています</h2>
+          <section class="flex flex-1 flex-col rounded-2xl border border-ink/10 bg-card shadow-sm p-5 sm:p-6">
+            <h2 class="text-xl font-bold text-ink">対戦相手を募集しています</h2>
             <p id="taisen-text" class="mt-3 text-[15px] leading-relaxed text-muted">練習試合の対戦相手を募集中です。日程・場所などはお問い合わせよりご連絡ください。</p>
             <div class="mt-auto pt-5">
-              <a href="contact.html?type=match" class="inline-flex items-center rounded-full border border-cream/40 px-6 py-3 text-sm font-bold text-cream transition hover:bg-cream/10">対戦を申し込む</a>
+              <a href="contact.html?type=match" class="inline-flex items-center rounded-full border border-ink/25 px-6 py-3 text-sm font-bold text-ink transition hover:bg-ink/5">対戦を申し込む</a>
             </div>
           </section>
         </div>
@@ -412,16 +405,16 @@
     <!-- ==================== リンク・掲載（links.json） ==================== -->
     <div id="page-links" class="page-view hidden">
       <div class="grid gap-5 lg:grid-cols-12">
-        <section class="rounded-2xl border border-white/10 bg-panel p-5 sm:p-6 lg:col-span-7">
-          <h1 class="text-2xl font-bold text-cream">SNS・関連リンク</h1>
+        <section class="rounded-2xl border border-ink/10 bg-card shadow-sm p-5 sm:p-6 lg:col-span-7">
+          <h1 class="text-2xl font-bold text-ink">SNS・関連リンク</h1>
           <div id="links-list" class="mt-4 grid gap-2.5 sm:grid-cols-2"></div>
         </section>
-        <section class="rounded-2xl border border-white/10 bg-panel p-5 sm:p-6 lg:col-span-5">
-          <h2 class="text-2xl font-bold text-cream">新聞・雑誌掲載</h2>
-          <ul class="mt-4 divide-y divide-white/10">
-            <li class="flex gap-4 py-3"><span class="w-20 shrink-0 text-sm text-faint">2022.3</span><span class="text-[15px] font-bold text-cream">メルディア広報誌『MELDIA』vol.47</span></li>
-            <li class="flex gap-4 py-3"><span class="w-20 shrink-0 text-sm text-faint">2015.2.19</span><span class="text-[15px] font-bold text-cream">愛媛新聞</span></li>
-            <li class="flex gap-4 py-3"><span class="w-20 shrink-0 text-sm text-faint">2014.12.2</span><span class="text-[15px] font-bold text-cream">朝日新聞 朝刊「ひと」</span></li>
+        <section class="rounded-2xl border border-ink/10 bg-card shadow-sm p-5 sm:p-6 lg:col-span-5">
+          <h2 class="text-2xl font-bold text-ink">新聞・雑誌掲載</h2>
+          <ul class="mt-4 divide-y divide-ink/10">
+            <li class="flex gap-4 py-3"><span class="w-20 shrink-0 text-sm text-faint">2022.3</span><span class="text-[15px] font-bold text-ink">メルディア広報誌『MELDIA』vol.47</span></li>
+            <li class="flex gap-4 py-3"><span class="w-20 shrink-0 text-sm text-faint">2015.2.19</span><span class="text-[15px] font-bold text-ink">愛媛新聞</span></li>
+            <li class="flex gap-4 py-3"><span class="w-20 shrink-0 text-sm text-faint">2014.12.2</span><span class="text-[15px] font-bold text-ink">朝日新聞 朝刊「ひと」</span></li>
           </ul>
           <a href="press.html" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-gold hover:underline">紙面を見る<i data-lucide="chevron-right" class="h-4 w-4"></i></a>
         </section>
@@ -430,49 +423,49 @@
   </main>
 
   <!-- ==================== フッター ==================== -->
-  <footer class="border-t border-white/10 bg-panel text-muted">
+  <footer class="border-t border-ink/10 bg-soft text-muted">
     <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-6 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-      <div class="text-sm"><strong class="font-display text-base tracking-wide text-cream">BOSCO NEXT</strong><span class="mx-2 text-faint">|</span>東京のソーシャルフットボールクラブ（2013〜）<span id="update-date" class="mt-1 block text-xs text-faint"></span></div>
+      <div class="text-sm"><strong class="font-display text-base tracking-wide text-ink">BOSCO NEXT</strong><span class="mx-2 text-faint">|</span>東京のソーシャルフットボールクラブ（2013〜）<span id="update-date" class="mt-1 block text-xs text-faint"></span></div>
       <div class="flex flex-wrap items-center gap-x-5 text-sm">
-        <a href="contact.html" class="py-2 hover:text-cream hover:underline">お問い合わせ</a>
-        <a href="members.html" class="py-2 hover:text-cream hover:underline">会員専用</a>
-        <a href="https://bosconext.netlify.app/admin/" class="py-2 hover:text-cream hover:underline">担当者用 編集画面</a>
+        <a href="contact.html" class="py-2 hover:text-ink hover:underline">お問い合わせ</a>
+        <a href="members.html" class="py-2 hover:text-ink hover:underline">会員専用</a>
+        <a href="https://bosconext.netlify.app/admin/" class="py-2 hover:text-ink hover:underline">担当者用 編集画面</a>
       </div>
     </div>
   </footer>
 
   <!-- ==================== 選手・スタッフのプロフィール ==================== -->
   <div id="player-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pm-name">
-    <div class="flex max-h-[88vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel text-cream shadow-2xl">
-      <div class="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
+    <div class="flex max-h-[88vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-ink/15 bg-card text-ink shadow-2xl">
+      <div class="flex items-center justify-between gap-3 border-b border-ink/10 px-5 py-4">
         <div class="flex items-center gap-3.5">
-          <div id="pm-badge" class="flex h-12 min-w-12 items-center justify-center rounded-xl bg-raised px-2.5 font-display text-2xl font-bold text-cream"></div>
+          <div id="pm-badge" class="flex h-12 min-w-12 items-center justify-center rounded-xl bg-soft px-2.5 font-display text-2xl font-bold text-ink"></div>
           <div>
             <div id="pm-pos" class="text-sm text-gold"></div>
             <h3 id="pm-name" class="text-xl font-bold"></h3>
           </div>
         </div>
-        <button type="button" id="close-player-modal" aria-label="閉じる" class="rounded-xl p-2 text-muted hover:bg-raised hover:text-cream"><i data-lucide="x" class="h-5 w-5"></i></button>
+        <button type="button" id="close-player-modal" aria-label="閉じる" class="rounded-xl p-2 text-muted hover:bg-soft hover:text-ink"><i data-lucide="x" class="h-5 w-5"></i></button>
       </div>
       <div id="pm-body" class="flex-1 space-y-2 overflow-y-auto p-5 text-[15px]"></div>
-      <div id="pm-footer" class="flex items-center justify-between border-t border-white/10 px-5 py-3">
-        <button type="button" id="pm-prev" class="rounded-full border border-white/15 px-4 py-2 text-sm font-bold text-muted hover:text-cream">前の選手</button>
+      <div id="pm-footer" class="flex items-center justify-between border-t border-ink/10 px-5 py-3">
+        <button type="button" id="pm-prev" class="rounded-full border border-ink/15 px-4 py-2 text-sm font-bold text-muted hover:text-ink">前の選手</button>
         <span id="pm-counter" class="text-sm text-faint"></span>
-        <button type="button" id="pm-next" class="rounded-full border border-white/15 px-4 py-2 text-sm font-bold text-muted hover:text-cream">次の選手</button>
+        <button type="button" id="pm-next" class="rounded-full border border-ink/15 px-4 py-2 text-sm font-bold text-muted hover:text-ink">次の選手</button>
       </div>
     </div>
   </div>
 
   <!-- ==================== 写真の拡大表示 ==================== -->
   <div id="lightbox-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
-    <div class="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-2xl">
-      <button type="button" id="close-lightbox" aria-label="閉じる" class="absolute right-3 top-3 z-10 rounded-full bg-ink/80 p-2 text-cream hover:bg-ink"><i data-lucide="x" class="h-5 w-5"></i></button>
-      <img id="lightbox-img" src="" alt="" class="max-h-[74vh] w-full bg-black object-contain" />
+    <div class="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-ink/15 bg-card shadow-2xl">
+      <button type="button" id="close-lightbox" aria-label="閉じる" class="absolute right-3 top-3 z-10 rounded-full bg-card/95 p-2 text-ink shadow-sm hover:bg-soft"><i data-lucide="x" class="h-5 w-5"></i></button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[74vh] w-full bg-soft object-contain" />
       <div class="flex items-center justify-between gap-3 px-5 py-3">
-        <div id="lightbox-caption" class="text-sm font-bold text-cream"></div>
+        <div id="lightbox-caption" class="text-sm font-bold text-ink"></div>
         <div class="flex shrink-0 gap-2">
-          <button type="button" id="lightbox-prev" class="rounded-full border border-white/15 px-3 py-1.5 text-sm font-bold text-muted hover:text-cream">前へ</button>
-          <button type="button" id="lightbox-next" class="rounded-full border border-white/15 px-3 py-1.5 text-sm font-bold text-muted hover:text-cream">次へ</button>
+          <button type="button" id="lightbox-prev" class="rounded-full border border-ink/15 px-3 py-1.5 text-sm font-bold text-muted hover:text-ink">前へ</button>
+          <button type="button" id="lightbox-next" class="rounded-full border border-ink/15 px-3 py-1.5 text-sm font-bold text-muted hover:text-ink">次へ</button>
         </div>
       </div>
     </div>
@@ -480,19 +473,19 @@
 
   <!-- ==================== お知らせの詳細 ==================== -->
   <div id="news-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="news-modal-title">
-    <div class="flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel text-cream shadow-2xl">
-      <div class="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
+    <div class="flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-ink/15 bg-card text-ink shadow-2xl">
+      <div class="flex items-center justify-between border-b border-ink/10 px-5 py-3.5">
         <div class="flex items-center gap-3">
           <span id="news-modal-tag" class="rounded px-2 py-0.5 text-xs font-bold"></span>
           <span id="news-modal-date" class="text-sm text-faint"></span>
         </div>
-        <button type="button" id="close-news-modal" aria-label="閉じる" class="rounded-xl p-2 text-muted hover:bg-raised hover:text-cream"><i data-lucide="x" class="h-5 w-5"></i></button>
+        <button type="button" id="close-news-modal" aria-label="閉じる" class="rounded-xl p-2 text-muted hover:bg-soft hover:text-ink"><i data-lucide="x" class="h-5 w-5"></i></button>
       </div>
       <div class="overflow-y-auto p-5">
         <h3 id="news-modal-title" class="text-lg font-bold leading-snug"></h3>
         <p id="news-modal-body" class="mt-3 whitespace-pre-line text-[15px] leading-relaxed text-muted"></p>
         <div id="news-modal-link-wrap" class="mt-5 hidden">
-          <a id="news-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-cream/40 px-5 py-2.5 text-sm font-bold text-cream hover:bg-cream/10"><span id="news-modal-link-text">詳細を見る</span></a>
+          <a id="news-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-ink/25 px-5 py-2.5 text-sm font-bold text-ink hover:bg-ink/5"><span id="news-modal-link-text">詳細を見る</span></a>
         </div>
       </div>
     </div>
@@ -690,14 +683,14 @@
 
     /* 選ばれている／いないの見た目 */
     const CLS = {
-      navOn: "page-nav-btn border-b-2 border-crimson px-3 py-2 text-sm font-bold text-cream",
-      navOff: "page-nav-btn border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted transition hover:text-cream",
-      mobileOn: "page-switch-btn mobile-nav-item rounded-xl bg-raised px-3 py-3 text-left text-sm font-bold text-cream",
-      mobileOff: "page-switch-btn mobile-nav-item rounded-xl px-3 py-3 text-left text-sm font-medium text-muted hover:bg-raised",
-      pillOn: "inline-flex min-h-9 items-center rounded-full border border-cream/30 bg-cream/15 px-3 text-xs font-bold text-cream",
-      pillOff: "inline-flex min-h-9 items-center rounded-full border border-white/15 px-3 text-xs font-bold text-muted transition hover:border-cream/30 hover:text-cream",
-      tabOn: "rounded-full border border-cream/30 bg-cream/15 px-4 py-2 text-sm font-bold text-cream",
-      tabOff: "rounded-full border border-white/15 px-4 py-2 text-sm font-bold text-muted transition hover:border-cream/30 hover:text-cream"
+      navOn: "page-nav-btn border-b-2 border-crimson px-3 py-2 text-sm font-bold text-ink",
+      navOff: "page-nav-btn border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted transition hover:text-ink",
+      mobileOn: "page-switch-btn mobile-nav-item rounded-xl bg-soft px-3 py-3 text-left text-sm font-bold text-ink",
+      mobileOff: "page-switch-btn mobile-nav-item rounded-xl px-3 py-3 text-left text-sm font-medium text-muted hover:bg-soft",
+      pillOn: "inline-flex min-h-9 items-center rounded-full border border-ink/25 bg-ink/10 px-3 text-xs font-bold text-ink",
+      pillOff: "inline-flex min-h-9 items-center rounded-full border border-ink/15 px-3 text-xs font-bold text-muted transition hover:border-ink/25 hover:text-ink",
+      tabOn: "rounded-full border border-ink/25 bg-ink/10 px-4 py-2 text-sm font-bold text-ink",
+      tabOff: "rounded-full border border-ink/15 px-4 py-2 text-sm font-bold text-muted transition hover:border-ink/25 hover:text-ink"
     };
     function markPressed(buttons, isActive, base, on, off) {
       buttons.forEach((b) => {
@@ -708,14 +701,14 @@
     }
 
     const tagMeta = {
-      result: { label: "大会結果", badge: "bg-crimson/25 text-crimson-light" },
-      report: { label: "活動報告", badge: "bg-gold/15 text-gold" },
-      info: { label: "お知らせ", badge: "bg-cream/10 text-cream" }
+      result: { label: "大会結果", badge: "bg-crimson-soft text-crimson-dark" },
+      report: { label: "活動報告", badge: "bg-gold-soft text-gold" },
+      info: { label: "お知らせ", badge: "bg-ink/5 text-ink" }
     };
     const RESULT = {
-      win: ["優勝", "bg-gold/15 text-gold"],
-      "2nd": ["準優勝", "bg-cream/10 text-cream"],
-      "3rd": ["3位", "bg-cream/10 text-cream"]
+      win: ["優勝", "bg-gold-soft text-gold"],
+      "2nd": ["準優勝", "bg-ink/5 text-ink"],
+      "3rd": ["3位", "bg-ink/5 text-ink"]
     };
     /* 「〇〇大会 5位」のように、大会名の最後に書かれた順位を取り出す */
     const placeOf = (title) => ((String(title).match(/(ベスト\d+|\d+位)\s*$/) || [])[1] || "");
@@ -772,17 +765,17 @@
       "home.json": renderHome
     };
     function infoCell(x) {
-      return `<div class="rounded-xl bg-raised px-3.5 py-3"><dt class="text-xs text-faint">${esc(x.k)}</dt><dd class="mt-0.5 text-sm font-bold text-cream">${esc(x.v)}</dd></div>`;
+      return `<div class="rounded-xl bg-soft px-3.5 py-3"><dt class="text-xs text-faint">${esc(x.k)}</dt><dd class="mt-0.5 text-sm font-bold text-ink">${esc(x.v)}</dd></div>`;
     }
 
     /* ---------- トップの文章（home.json） ---------- */
     function renderHome(d) {
       if (d.heroPhoto) $("hero-photo").src = d.heroPhoto;
       if ((d.heroBadges || []).length) {
-        $("hero-badges").innerHTML = d.heroBadges.map((t) => `<li class="hero-chip rounded-full border border-cream/25 bg-ink/60 px-2.5 py-1 text-[11px] font-bold text-cream sm:px-3 sm:text-xs">${esc(t)}</li>`).join("");
+        $("hero-badges").innerHTML = d.heroBadges.map((t) => `<li class="hero-chip rounded-full border border-ink/15 bg-paper/60 px-2.5 py-1 text-[11px] font-bold text-ink sm:px-3 sm:text-xs">${esc(t)}</li>`).join("");
       }
       if (d.tagline) {
-        $("hero-tagline").innerHTML = esc(d.tagline).replace(/\{([^}]*)\}/g, '<span class="text-gold">$1</span>').replace("、", "、<br />");
+        $("hero-tagline").innerHTML = esc(d.tagline).replace(/\{([^}]*)\}/g, '<span class="text-crimson">$1</span>').replace("、", "、<br />");
       }
       if (d.eyebrow) $("hero-eyebrow").textContent = d.eyebrow;
       if (d.updateDate) $("update-date").textContent = "最終更新：" + d.updateDate;
@@ -790,11 +783,11 @@
       if (d.philosophyNote) $("philosophy-note").textContent = d.philosophyNote;
       if ((d.philosophy || []).length) {
         const letters = { boldly: "Bo", supportive: "S", considerate: "Co" };
-        const color = ["text-crimson-light", "text-gold", "text-cream"];
+        const color = ["text-crimson", "text-gold", "text-ink"];
         $("philosophy-list").innerHTML = d.philosophy.map((p, i) => `
-          <div class="flex items-start gap-4 rounded-xl bg-raised p-4">
+          <div class="flex items-start gap-4 rounded-xl bg-soft p-4">
             <span class="w-12 shrink-0 font-display text-4xl font-bold leading-none ${color[i % 3]}">${esc(letters[String(p.en).toLowerCase()] || String(p.en || "").slice(0, 1))}</span>
-            <span><span class="block font-bold text-cream">${esc(p.en)}（${esc(p.ja)}）</span><span class="mt-0.5 block text-sm text-muted">${esc(p.body)}</span></span>
+            <span><span class="block font-bold text-ink">${esc(p.en)}（${esc(p.ja)}）</span><span class="mt-0.5 block text-sm text-muted">${esc(p.body)}</span></span>
           </div>`).join("");
       }
       if ((d.recruit || []).length) $("recruit-text").innerHTML = d.recruit.map((t) => `<p>${esc(t)}</p>`).join("");
@@ -816,7 +809,7 @@
       $("donors-lead").textContent = d.lead || "";
       const cols = list.length % 4 === 0 ? "sm:grid-cols-2 lg:grid-cols-4" : list.length % 3 === 0 || list.length === 5 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2";
       $("donors-list").className = "mt-6 grid gap-3 " + cols;
-      $("donors-list").innerHTML = list.map((c) => `<li class="flex flex-col items-center justify-center rounded-xl bg-raised px-4 py-4 text-center text-[15px] font-bold leading-snug text-cream">
+      $("donors-list").innerHTML = list.map((c) => `<li class="flex flex-col items-center justify-center rounded-xl bg-soft px-4 py-4 text-center text-[15px] font-bold leading-snug text-ink">
         <span class="donor-name">${donorName(c.name)}</span>
         ${c.note ? `<span class="mt-1.5 text-sm font-medium text-gold">${esc(c.note)}</span>` : ""}</li>`).join("");
       $("donors-note").textContent = d.note || "";
@@ -834,7 +827,7 @@
               <span class="block text-sm text-muted">${esc(item.date)}</span>
               <span class="mt-1 inline-block rounded px-2 py-0.5 text-xs font-bold ${meta.badge}">${meta.label}</span>
             </span>
-            <span class="news-title min-w-0 flex-1 text-[15px] font-bold leading-relaxed text-cream group-hover:underline">${esc(item.title)}</span>
+            <span class="news-title min-w-0 flex-1 text-[15px] font-bold leading-relaxed text-ink group-hover:underline">${esc(item.title)}</span>
             <span aria-hidden="true" class="text-lg leading-7 text-faint">›</span>
           </button>`;
       }).join("") : '<p class="py-6 text-sm text-muted">該当するお知らせはありません。</p>';
@@ -849,33 +842,33 @@
         return matchPos && matchQ;
       });
       $("players-grid").innerHTML = currentVisiblePlayers.length ? currentVisiblePlayers.map((p, idx) => `
-        <button type="button" data-player-idx="${idx}" class="open-player-card flex flex-col justify-between rounded-2xl border border-white/10 bg-panel p-4 text-left transition hover:border-cream/30 hover:bg-raised">
+        <button type="button" data-player-idx="${idx}" class="open-player-card flex flex-col justify-between rounded-2xl border border-ink/10 bg-card shadow-sm p-4 text-left transition hover:border-ink/25 hover:bg-soft">
           <span class="flex items-start justify-between">
-            <span class="font-display text-3xl font-bold leading-none ${p.group === "GK" ? "text-gold" : "text-cream"}">${esc(p.no)}</span>
-            <span class="rounded px-1.5 py-0.5 text-xs font-bold ${p.group === "GK" ? "bg-gold/15 text-gold" : "bg-cream/10 text-muted"}">${p.group === "GK" ? "ゴレイロ" : "FP"}</span>
+            <span class="font-display text-3xl font-bold leading-none ${p.group === "GK" ? "text-gold" : "text-ink"}">${esc(p.no)}</span>
+            <span class="rounded px-1.5 py-0.5 text-xs font-bold ${p.group === "GK" ? "bg-gold-soft text-gold" : "bg-ink/5 text-muted"}">${p.group === "GK" ? "ゴレイロ" : "FP"}</span>
           </span>
           <span class="mt-5 block">
-            <span class="block font-bold text-cream">${esc(p.name)}</span>
+            <span class="block font-bold text-ink">${esc(p.name)}</span>
             <span class="block truncate text-xs text-muted">${esc(p.pos)}</span>
           </span>
-        </button>`).join("") : '<p class="col-span-full rounded-2xl border border-white/10 p-8 text-center text-sm text-muted">条件に合う選手が見つかりませんでした。</p>';
+        </button>`).join("") : '<p class="col-span-full rounded-2xl border border-ink/10 p-8 text-center text-sm text-muted">条件に合う選手が見つかりませんでした。</p>';
       document.querySelectorAll('[data-count="players"]').forEach((el) => { el.textContent = players.length; });
       document.querySelectorAll('[data-count="staff"]').forEach((el) => { el.textContent = staffMembers.length; });
       $("staff-list").innerHTML = staffMembers.map((s, i) => `
-        <button type="button" data-staff-idx="${i}" class="open-staff-profile rounded-xl border border-white/10 bg-raised px-4 py-2.5 text-left transition hover:border-cream/30">
-          <span class="block text-xs text-faint">${esc(s.pos)}</span><span class="block text-sm font-bold text-cream">${esc(s.name)}</span>
+        <button type="button" data-staff-idx="${i}" class="open-staff-profile rounded-xl border border-ink/10 bg-soft px-4 py-2.5 text-left transition hover:border-ink/25">
+          <span class="block text-xs text-faint">${esc(s.pos)}</span><span class="block text-sm font-bold text-ink">${esc(s.name)}</span>
         </button>`).join("");
     }
 
     function openProfileModal(person, indexInList) {
       const isPlayer = indexInList !== null;
       $("pm-badge").textContent = isPlayer ? person.no : person.name.slice(0, 1);
-      $("pm-badge").className = "flex h-12 min-w-12 items-center justify-center rounded-xl bg-raised px-2.5 font-display text-2xl font-bold " + (person.group === "GK" ? "text-gold" : "text-cream");
+      $("pm-badge").className = "flex h-12 min-w-12 items-center justify-center rounded-xl bg-soft px-2.5 font-display text-2xl font-bold " + (person.group === "GK" ? "text-gold" : "text-ink");
       $("pm-pos").textContent = person.pos;
       $("pm-name").textContent = person.name;
       $("pm-body").innerHTML = person.emptyNote
-        ? `<p class="rounded-xl bg-raised p-5 text-center text-muted">${esc(person.emptyNote)}</p>`
-        : `<dl class="space-y-2">${(person.fields || []).map(([k, v]) => `<div class="rounded-xl bg-raised px-4 py-3"><dt class="text-xs font-bold text-gold">${esc(k)}</dt><dd class="mt-0.5 text-cream">${esc(v)}</dd></div>`).join("")}</dl>`;
+        ? `<p class="rounded-xl bg-soft p-5 text-center text-muted">${esc(person.emptyNote)}</p>`
+        : `<dl class="space-y-2">${(person.fields || []).map(([k, v]) => `<div class="rounded-xl bg-soft px-4 py-3"><dt class="text-xs font-bold text-gold">${esc(k)}</dt><dd class="mt-0.5 text-ink">${esc(v)}</dd></div>`).join("")}</dl>`;
       const footer = $("pm-footer");
       footer.classList.toggle("hidden", !isPlayer);
       footer.classList.toggle("flex", isPlayer);
@@ -892,15 +885,15 @@
       const notable = results.filter((h) => RESULT[h.result] || placeOf(h.title)).slice(0, 5);
       $("results-list").innerHTML = notable.map((h) => {
         const place = placeOf(h.title);
-        const [label, badge] = RESULT[h.result] || [/全国大会/.test(h.title) && !/予選/.test(h.title) ? "全国" + place : place, "bg-cream/10 text-cream"];
+        const [label, badge] = RESULT[h.result] || [/全国大会/.test(h.title) && !/予選/.test(h.title) ? "全国" + place : place, "bg-ink/5 text-ink"];
         const title = place && !RESULT[h.result] ? h.title.replace(/\s*(ベスト\d+|\d+位)\s*$/, "") : h.title;
         return `
-          <article class="rounded-2xl border border-white/10 bg-panel p-5">
+          <article class="rounded-2xl border border-ink/10 bg-card shadow-sm p-5">
             <div class="flex items-center justify-between gap-2">
               <span class="rounded px-2.5 py-1 text-sm font-bold ${badge}">${esc(label)}</span>
               <span class="text-sm text-faint">${esc(h.date)}</span>
             </div>
-            <h3 class="mt-3 text-[15px] font-bold leading-snug text-cream">${esc(title)}</h3>
+            <h3 class="mt-3 text-[15px] font-bold leading-snug text-ink">${esc(title)}</h3>
             <p class="mt-1.5 text-sm text-muted">${esc(h.meta || h.note || "")}</p>
           </article>`;
       }).join("");
@@ -909,9 +902,9 @@
     /* ---------- これからの予定 ---------- */
     function renderSchedule() {
       $("schedule-body").innerHTML = upcoming.length ? `<ul class="space-y-3">${upcoming.map((e) => `
-        <li class="rounded-xl bg-raised p-4">
+        <li class="rounded-xl bg-soft p-4">
           <div class="text-sm text-gold">${esc(e.date)} ${esc(e.sub || "")}</div>
-          <div class="mt-0.5 font-bold text-cream">${esc(e.title)}</div>
+          <div class="mt-0.5 font-bold text-ink">${esc(e.title)}</div>
           ${e.place ? `<div class="mt-0.5 text-sm">📍 ${esc(e.place)}</div>` : ""}
           ${e.note ? `<div class="mt-1 text-sm">${esc(e.note)}</div>` : ""}
         </li>`).join("")}</ul>` : "<p>現在、公開できる予定はありません。最新の予定は Instagram・X でお知らせしています。</p>";
@@ -929,11 +922,11 @@
       markPressed(document.querySelectorAll("#gallery-filters button"), (b) => b.dataset.gfilter === activeGalleryFilter, "gallery-filter-btn", CLS.pillOn, CLS.pillOff);
       currentLightboxList = activeGalleryFilter === "all" ? galleryPhotos : galleryPhotos.filter((g) => g.cat === activeGalleryFilter);
       $("gallery-grid").innerHTML = currentLightboxList.map((photo, idx) => `
-        <button type="button" data-gallery-idx="${idx}" class="gallery-card group overflow-hidden rounded-2xl border border-white/10 bg-panel text-left transition hover:border-cream/30">
-          <span class="block aspect-[4/3] w-full overflow-hidden bg-raised">
+        <button type="button" data-gallery-idx="${idx}" class="gallery-card group overflow-hidden rounded-2xl border border-ink/10 bg-card text-left transition hover:border-ink/25">
+          <span class="block aspect-[4/3] w-full overflow-hidden bg-soft">
             <img src="${esc(photo.src)}" alt="${esc(photo.caption)}" loading="lazy" class="h-full w-full object-cover" />
           </span>
-          <span class="block truncate px-3 py-2.5 text-sm text-muted group-hover:text-cream">${esc(photo.caption)}</span>
+          <span class="block truncate px-3 py-2.5 text-sm text-muted group-hover:text-ink">${esc(photo.caption)}</span>
         </button>`).join("");
       document.querySelectorAll('[data-count="photos"]').forEach((el) => { el.textContent = galleryPhotos.length; });
     }
@@ -948,7 +941,7 @@
     /* ---------- リンク ---------- */
     function renderLinks() {
       $("links-list").innerHTML = linkItems.map((l) => `
-        <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 rounded-xl bg-raised px-4 py-3.5 text-[15px] font-bold text-cream transition hover:text-gold">
+        <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 rounded-xl bg-soft px-4 py-3.5 text-[15px] font-bold text-ink transition hover:text-gold">
           <span>${esc(l.nm)}</span><i data-lucide="external-link" class="h-4 w-4 shrink-0 text-faint"></i>
         </a>`).join("");
       icons();
@@ -1076,7 +1069,7 @@
       document.querySelectorAll(".tour-tab-btn").forEach((btn) => btn.addEventListener("click", () => {
         const tab = btn.dataset.tab;
         markPressed(document.querySelectorAll(".tour-tab-btn"), (b) => b.dataset.tab === tab, "tour-tab-btn", CLS.tabOn, CLS.tabOff);
-        document.querySelectorAll(".tour-panel").forEach((panel) => panel.classList.toggle("hidden", panel.id !== "tab-" + tab));
+        document.querySelectorAll(".tour-card").forEach((panel) => panel.classList.toggle("hidden", panel.id !== "tab-" + tab));
       }));
 
       $("gallery-filters").addEventListener("click", (e) => {
