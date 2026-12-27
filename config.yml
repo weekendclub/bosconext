@@ -87,10 +87,10 @@ collections:
           - { label: キャッチコピー, name: tagline, widget: string, hint: '{ } で囲んだ言葉がゴールドで強調されます' }
           - { label: 最終更新日, name: updateDate, widget: string, required: false }
           - { label: 'メイン写真（任意・空ならデフォルト写真）', name: heroPhoto, widget: image, required: false }
-          - { label: 写真の上の成績ラベル（大）, name: heroScoreMain, widget: string, required: false }
-          - { label: 写真の上の成績ラベル（小）, name: heroScoreSub, widget: string, required: false }
+          - { label: 写真の上の成績ラベル（大）※今のデザインでは表示しません, name: heroScoreMain, widget: string, required: false }
+          - { label: 写真の上の成績ラベル（小）※今のデザインでは表示しません, name: heroScoreSub, widget: string, required: false }
           - { label: 成績バッジ, name: heroBadges, widget: list, required: false, hint: '1行ずつ追加できます' }
-          - { label: 流れるテロップ, name: ticker, widget: list, required: false }
+          - { label: 流れるテロップ※今のデザインでは表示しません, name: ticker, widget: list, required: false }
           - { label: 'BOSCO NEXTとは（段落ごとに追加）', name: about, widget: list }
           - { label: 'クラブ理念の一言（BOSCOの文字の説明・空でもOK）', name: philosophyNote, widget: string, required: false, hint: '例：Boldly・Supportive・Considerate の頭をつなぐと、BOSCO になります。' }
           - label: クラブ理念
@@ -279,3 +279,24 @@ collections:
               - { label: '説明（任意）', name: ds, widget: string, required: false, default: '' }
               - { label: リンク先URL, name: url, widget: string }
               - { label: 'ボタンの文字（任意）', name: go, widget: string, required: false, default: '開く' }
+
+  # ===== 寄付・ご支援のお礼 =====
+  - name: donors
+    label: 寄付のお礼
+    files:
+      - name: donors_content
+        label: 寄付のお礼
+        file: donors.json
+        description: トップページの下のほうに表示する「ご寄付のお礼」です。個人のお名前と寄付の金額は載せないでください（企業・団体名だけ）。
+        fields:
+          - { label: 見出し, name: title, widget: string }
+          - { label: お礼の文, name: lead, widget: text }
+          - label: 企業・団体名
+            name: companies
+            label_singular: 企業・団体
+            widget: list
+            summary: '{{fields.name}}'
+            hint: 正式名称で1件ずつ入力してください（「様」は自動で付きます）。個人のお名前は入れないでください
+            fields:
+              - { label: 企業・団体名, name: name, widget: string, hint: '例：有限会社 〇〇' }
+          - { label: '個人の方へのお礼の一文（お名前は書かない・任意）', name: note, widget: string, required: false, default: '' }
